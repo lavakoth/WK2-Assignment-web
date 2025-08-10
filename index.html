@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium HTML5 web page demonstrating lists, tables, embedded media, and an accessible event registration form.">
+    <title>Enhanced Form and Multimedia Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Event Showcase and Registration</h1>
+        <p>Explore our multimedia content and register for our exclusive event!</p>
+    </header>
+
+    <main>
+        <!-- Section 1: Lists, Tables, and Embedded Media -->
+        <section aria-labelledby="multimedia-heading">
+            <h2 id="multimedia-heading">Multimedia and Data Showcase</h2>
+
+            <!-- Lists -->
+            <h3>Lists</h3>
+            <article>
+                <h4>Unordered List: Event Highlights</h4>
+                <ul>
+                    <li>Keynote speeches by industry leaders</li>
+                    <li>Interactive workshops</li>
+                    <li>Networking opportunities</li>
+                    <li>Live performances</li>
+                </ul>
+            </article>
+            <article>
+                <h4>Ordered List: Event Schedule</h4>
+                <ol>
+                    <li>Registration: 8:00 AM - 9:00 AM</li>
+                    <li>Opening Ceremony: 9:00 AM - 10:00 AM</li>
+                    <li>Workshops: 10:30 AM - 12:30 PM</li>
+                    <li>Closing Keynote: 3:00 PM - 4:00 PM</li>
+                </ol>
+            </article>
+            <article>
+                <h4>Definition List: Key Terms</h4>
+                <dl>
+                    <dt>Keynote</dt>
+                    <dd>Main speech delivered by a prominent speaker.</dd>
+                    <dt>Workshop</dt>
+                    <dd>Interactive session for hands-on learning.</dd>
+                    <dt>Networking</dt>
+                    <dd>Opportunity to connect with professionals.</dd>
+                </dl>
+            </article>
+
+            <!-- Table -->
+            <h3>Event Speakers</h3>
+            <table>
+                <caption>Featured Speakers for the Event</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Topic</th>
+                        <th scope="col">Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dr. Jane Smith</td>
+                        <td>Future of Technology</td>
+                        <td>10:00 AM</td>
+                    </tr>
+                    <tr>
+                        <td>John Doe</td>
+                        <td>AI Innovations</td>
+                        <td>11:00 AM</td>
+                    </tr>
+                    <tr>
+                        <td>Emily Johnson</td>
+                        <td>Sustainable Solutions</td>
+                        <td>2:00 PM</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Embedded Media -->
+            <h3>Media Highlights</h3>
+            <div class="media-container">
+                <figure>
+                    <img src="https://via.placeholder.com/300x200" alt="Event banner showcasing keynote speakers">
+                    <figcaption>Event Banner</figcaption>
+                </figure>
+                <figure>
+                    <audio controls aria-label="Event promotional audio">
+                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <figcaption>Promotional Audio Clip</figcaption>
+                </figure>
+                <figure>
+                    <video controls aria-label="Event promotional video" width="300">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video element.
+                    </video>
+                    <figcaption>Promotional Video</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Section 2: Event Registration Form -->
+        <section aria-labelledby="registration-heading">
+            <h2 id="registration-heading">Event Registration Form</h2>
+            <form action="/submit" method="post" novalidate>
+                <!-- Personal Information -->
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" name="full-name" required placeholder="Enter your full name" minlength="2" maxlength="50" autocomplete="name">
+
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required placeholder="example@domain.com" autocomplete="email">
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="1234567890" autocomplete="tel">
+                </fieldset>
+
+                <!-- Event Preferences -->
+                <fieldset>
+                    <legend>Event Preferences</legend>
+                    <label for="event-date">Event Date:</label>
+                    <input type="date" id="event-date" name="event-date" required min="2025-08-15">
+
+                    <label for="ticket-type">Ticket Type:</label>
+                    <select id="ticket-type" name="ticket-type" required>
+                        <option value="" disabled selected>Select a ticket type</option>
+                        <option value="standard">Standard ($50)</option>
+                        <option value="premium">Premium ($100)</option>
+                        <option value="vip">VIP ($200)</option>
+                    </select>
+
+                    <label>Session Preference:</label>
+                    <input type="radio" id="morning" name="session" value="morning" required>
+                    <label for="morning" class="inline">Morning Session</label>
+                    <input type="radio" id="afternoon" name="session" value="afternoon">
+                    <label for="afternoon" class="inline">Afternoon Session</label>
+
+                    <label>Additional Options:</label>
+                    <input type="checkbox" id="workshop" name="options" value="workshop">
+                    <label for="workshop" class="inline">Attend Workshop</label>
+                    <input type="checkbox" id="networking" name="options" value="networking">
+                    <label for="networking" class="inline">Join Networking Event</label>
+                </fieldset>
+
+                <!-- Additional Information -->
+                <fieldset>
+                    <legend>Additional Information</legend>
+                    <label for="website">Personal Website (Optional):</label>
+                    <input type="url" id="website" name="website" placeholder="https://example.com" autocomplete="url">
+
+                    <label for="comments">Comments or Special Requests:</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Enter any special requests" maxlength="500"></textarea>
+
+                    <label for="resume">Upload Resume (Optional, PDF only):</label>
+                    <input type="file" id="resume" name="resume" accept=".pdf">
+                </fieldset>
+
+                <!-- Account Creation -->
+                <fieldset>
+                    <legend>Create Account</legend>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required minlength="4" maxlength="20" pattern="[a-zA-Z0-9]+" placeholder="Enter username">
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required minlength="8" maxlength="20" placeholder="Enter password">
+                </fieldset>
+
+                <input type="submit" value="Register for Event">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Event Showcase. All rights reserved.</p>
+        <p><a href="/contact">Contact Us</a> | <a href="/privacy">Privacy Policy</a></p>
+    </footer>
+</body>
+</html>
